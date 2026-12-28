@@ -44,6 +44,7 @@
 
 ## 协议与免责
 
-- 本项目使用 [GPL-3.0](LICENSE) 协议，禁止改完闭源倒卖。
-- `bots/writer/skills/` 里的第三方写作技能保留原作者版权与协议，见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
-- 本工具只帮你省事，论文里的数据真实性、学术规范和期刊的 AI 披露要求由作者自己负责。
+- **原创部分协议**：本仓库原创的 `SOUL.md`、流程技能和安装脚本采用 [GPL-3.0](LICENSE) 协议，禁止改完闭源倒卖。
+- **非本项目所有**：本项目只是社区自制配置模板，**与 Orca、Antigravity、Codex、Overleaf 及任何期刊出版商均无官方关系**；`bots/writer/skills/` 中随附的第三方开源技能归原作者所有，详见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+- **使用风险自担**：软件按“现状”提供，不保证论文录用，也不对本机运行故障、API/算力费用或第三方服务条款变动负责；论文数据真实性、引文核验、涉密数据保护及期刊 AI 披露要求均由使用者自行负责。
+
