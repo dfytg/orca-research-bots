@@ -142,9 +142,9 @@ if ($missingBots.Count -eq 0) {
         Write-Host ""
         Write-Host "接下来在 Orca 中的 2 步用法：" -ForegroundColor Cyan
         Write-Host "  1. 核对模型绑定：lead / scout / runner / writer 选 Antigravity；architect / reviewer / auditor 选 Codex。"
-        Write-Host "  2. 在群组里确认底部 [回复: lead] 或开头写 @lead，直接复制下面这句发出去："
+        Write-Host "  2. 不用建群——直接点进 Orca 的 [lead] 主聊天（保证每轮独立开新对话），发送："
         Write-Host ""
-        Write-Host "     @lead 新课题：<你的研究主题>，项目目录：<空文件夹绝对路径>，目标期刊/格式：<可选>" -ForegroundColor White
+        Write-Host "     新课题：<你的研究主题>，项目目录：<空文件夹绝对路径>，目标期刊：<可选>" -ForegroundColor White
     }
 } elseif ($installedBots -contains "lead") {
     Write-Host "已成功安装 $($installedBots.Count) 个 Bot：$($installedBots -join ', ')" -ForegroundColor Green

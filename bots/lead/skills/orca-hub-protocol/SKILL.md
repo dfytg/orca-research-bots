@@ -15,7 +15,11 @@ New-Item -ItemType Directory -Force -Path (Split-Path $briefPath) | Out-Null
 Set-Content -Path $briefPath -Value $briefText -Encoding UTF8
 ```
 
-## 2. 三种跨 Bot 通信原语
+## 2. 三种跨 Bot 通信原语（重要：主聊天 + 禁止混用 `--item` 与 `--chat new`）
+> **实测铁律**：
+> 1. **必须从 `lead` 主聊天（Home Chat）派工**：在共享群组里发给同群成员时，Orca 会路由回群组会话，导致 `--chat new` 失效。
+> 2. **`--chat new` 与 `--item <n>` 互斥**：切勿在同一条 `orca orchestration send` 中同时传这两个参数；如需关联事项，把 `Item #<n>` 写在 `--body-file` 正文中，由 `lead` 自己调 `orca bot item comment <n>` 记进度。
+
 1. **隔离提问 / 独立评审（推荐用于 `scout` 各轮、`architect`、`reviewer`、`auditor`）**：
    ```powershell
    orca orchestration send --to bot:reviewer --type question --chat new --subject "阶段2设计独立评审(第1轮)" --body-file $briefPath
