@@ -1,48 +1,49 @@
-# Orca Research Bots (v3)
+# Orca Research Bots
 
-基于 **Orca Desktop** 的星型多智能体科研流水线模板（**Antigravity + Codex** 双智能体自动接力），覆盖「选题查重 → 实验设计与评审 → 执行与统计 → 对抗审计 → 论文成稿打包」全流程，支持任意课题复用与定向回滚。
+一套跑在 **Orca Desktop** 里的科研 Bot 配置（共 7 个角色）。装好后，查文献、设计实验、写代码、跑统计、核对数据、改论文可以直接在群里自动接力，不用来回复制粘贴。
 
-## 适用范围
+## 需要什么环境
 
-- **运行环境**：Orca Desktop（Windows / macOS / Linux），需已配置 **Antigravity + Codex** 双智能体；不强制要求 GPU 或本地 TeX。
-- **适用场景**：AI / ML / RL、数据科学、生信与医学统计、社科实证、工程仿真、系统综述，以及湿实验课题的选题、统计设计与论文成稿。
-- **输出格式**：英文顶会/顶刊 LaTeX（无本地 TeX 时自动打包 Overleaf 双盲 `.zip`）、Word（`.docx`）与 Markdown。
-- **边界说明**：需在 Orca 内运行；内置“数字零改动”与一手引文核验红线，不用于无数据支撑的论文生成。
+- **软件**：[Orca Desktop](https://orca.dev)（Windows / macOS / Linux 都支持）
+- **账号**：在 Orca 里配好 **Antigravity** 和 **Codex**（干活跑命令的用 Antigravity，设计/审稿/写代码的用 Codex，避开 Windows 下 Codex 调 Orca 命令报权限错）
+- **硬件**：没有独立显卡、没装 LaTeX 也能用（写完论文可直接导出压缩包丢进 Overleaf 编译，或转 Word）
 
-## 快速开始
+适合计算机/AI、数据分析、生信统计、工程仿真、社科实证、文献综述等需要写代码或处理数据的科研课题；需要动手进实验室的课题，也可以用它做前期查重、实验统计设计和后期画图写稿。
 
-> Windows 下载 `.zip` 后若遇安全提示，右键压缩包「属性 → 解除锁定」再解压，或弹窗点「更多信息 → 仍要运行」。
+## 怎么安装（4 步）
 
-1. **创建核心 Bot**：打开 Orca，点击 `+` 新建名为 **`lead`** 的 Bot，智能体选 **Antigravity**。
-2. **首次注入**：
-   - Windows：双击 **`双击一键安装.bat`**（自动探测 `.orca\bots`，找不到时可拖入目录）
-   - macOS / Linux：运行 `bash install.sh`
-3. **一键孵化团队**：在 Orca 对 `lead` 发送 **`初始化团队`**，依次点击弹出的 6 张创建卡片；建完后**再运行一次步骤 2 的安装脚本**灌入完整规则与技能。
-4. **拉群启动**：在 Orca 新建群组拉入全部 7 个 Bot，确认底部回复对象为 **`lead`**（或开头写 `@lead`），发送：
+> Windows 解压前如果系统拦截，右键压缩包「属性 → 勾选解除锁定」即可。
+
+1. 打开 Orca，点左侧 `+` 新建一个 Bot，名字填 **`lead`**，模型选 **Antigravity**。
+2. 运行安装脚本：
+   - Windows：直接双击 **`双击一键安装.bat`**（找不到 `.orca\bots` 目录时把文件夹拖进窗口就行）
+   - macOS / Linux：终端执行 `bash install.sh`
+3. 回到 Orca，在 `lead` 聊天框发一句 **`初始化团队`**，点完弹出的 6 张创建卡片；建好后再运行一次第 2 步的安装脚本。
+4. 在 Orca 建一个群，把 7 个 Bot 全拉进去，输入框左下角选 **`回复: lead`**，发一句就能开跑：
    ```text
-   @lead 新课题：<研究方向>，项目目录：<空目录绝对路径>，目标期刊/格式：<可选，如 TMLR 英文双盲 LaTeX>
+   @lead 新课题：<写你的研究想法>，项目目录：<找个空文件夹粘贴路径>，目标期刊：<可选，如 TMLR 英文双盲 LaTeX>
    ```
 
-## Bot 分工
+## 7 个 Bot 各自干什么
 
-| Bot | 智能体 | 职责 |
+| 名字 | 模型 | 干什么 |
 | :--- | :--- | :--- |
-| `lead` | Antigravity | 星型总调度、事项管理、定向回滚、定时巡检 |
-| `scout` | Antigravity | 三轮隔离漏斗调研与一手文献查重 |
-| `architect` | Codex | 实验方案设计、响应评审修订、编码实现 |
-| `runner` | Antigravity | 冒烟测试、批量执行、离线统计与只读结果包构建 |
-| `reviewer` | Codex | 只读门禁裁决（设计门禁 / 结果门禁） |
-| `auditor` | Codex | 只读对抗式数据复算、图表核查与论文定调 |
-| `writer` | Antigravity | 唯一数值核对表、四轮去 AI 味精修、引文核验与投稿打包 |
+| `lead` | Antigravity | 总管，负责拆任务、派活、催进度，卡住时通知你拍板 |
+| `scout` | Antigravity | 查文献、查重，帮你想靠谱的研究方向（所有结论必须带出处） |
+| `architect` | Codex | 写实验设计方案，评审通过后再动手写实验代码 |
+| `runner` | Antigravity | 跑冒烟测试、跑正式实验、算统计、打包只读结果 |
+| `reviewer` | Codex | 独立把关，只读不改文件，检查实验设计和最终结果有没有硬伤 |
+| `auditor` | Codex | 挑刺的审稿人，重算原始数据、检查图表，定好论文怎么写不翻车 |
+| `writer` | Antigravity | 照着结果核对表写论文、去 AI 味、查真实引文、打包投稿文件 |
 
-## 常用说明
+## 几点说明
 
-- **已有 7 个 Bot**：直接运行一次安装脚本即可（加 `-SkipWriter` / `--skip-writer` 可保留原有 `writer`）。
-- **数据安全与还原**：仅增量更新 `SOUL.md`（自动备份为 `*.bak.<时间戳>`）与模板 `skills/`，不触碰 `bot.json`、`MEMORY.md` 及用户自有技能。
-- **`orca` 命令提示未找到**：正常现象；`orca` CLI 由软件自动注入 Bot 内部环境，无需手动配置系统 PATH。
+- 已经建过这 7 个 Bot 的，直接跑一次安装脚本就行（想保留原来的 `writer`，执行 `.\install.ps1 -SkipWriter` 或 `bash install.sh --skip-writer`）。
+- 脚本只更新 `SOUL.md`（会自动备份旧文件）和模板自带的技能，不会动你的账号、聊天记录和自己装的其他技能。
+- 在系统命令行敲 `orca` 提示找不到命令是正常的，`orca` 命令只在 Bot 运行时自动生效。
 
-## 协议与免责声明
+## 协议与免责
 
-- **开源协议**：本项目采用 [GNU GPL-3.0](LICENSE) 协议，二次修改与分发须保持同等开源。
-- **第三方技能**：`bots/writer/skills/` 保留原作者版权与协议，见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
-- **免责声明**：本工具仅作科研流程辅助，使用者对数据真实性、学术伦理及期刊 AI 披露要求负全部责任；软件按“现状”提供，不保证投稿录用。
+- 本项目使用 [GPL-3.0](LICENSE) 协议，禁止改完闭源倒卖。
+- `bots/writer/skills/` 里的第三方写作技能保留原作者版权与协议，见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+- 本工具只帮你省事，论文里的数据真实性、学术规范和期刊的 AI 披露要求由作者自己负责。
